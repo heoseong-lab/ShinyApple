@@ -2,7 +2,7 @@
 
 Interactive R/Shiny companion for the paper figures on climate-driven apple phenology and fruit quality in Korea.
 
-Source: https://github.com/heoseong/ShinyApple
+Source: https://github.com/heoseong-lab/ShinyApple
 
 The layout follows the same simple Shiny + DT style as [ShinyCore](https://github.com/heoseong/ShinyCore) and teaching apps such as [ShinyDT](https://stevenkimcsumb.shinyapps.io/ShinyDT/). Choose an SSP scenario and trait, recreate Fig 1–5, and inspect the underlying CSVs.
 

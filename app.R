@@ -50,7 +50,7 @@ shiny::runApp('.')"),
       tags$pre("rsconnect::deployApp('.', appName = 'ShinyApple')"),
       p(
         "Source: ",
-        tags$a(href = "https://github.com/heoseong/ShinyApple", "github.com/heoseong/ShinyApple")
+        tags$a(href = "https://github.com/heoseong-lab/ShinyApple", "github.com/heoseong-lab/ShinyApple")
       ),
       h4("Notes"),
       tags$ul(
