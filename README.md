@@ -8,12 +8,16 @@ The layout follows the same simple Shiny + DT style as [ShinyCore](https://githu
 
 ## What the app shows
 
-- **Fig 1** Phenology cascade: eight orchards on a Korea outline, bloom–harvest timeline, late-century percent change
-- **Fig 2** National mean timeseries (annual line + LOESS) for eight traits and four SSPs
-- **Fig 3** Site predictions faceted by orchard, ordered by elevation
-- **Fig 4** CIRG response surface (elevation × latitude), land-area trends, orchard CIRG map
-- **Fig 5** Orchard-level change (2081–2100 minus 2021–2040)
+- **Fig 1** Phenology cascade
+- **Fig 2** National mean timeseries
+- **Fig 3** Composite (site CIRG, response surface, quality PCA)
+- **Fig 4** Spatial CIRG maps
+- **Fig 5** CIRG land-area trends
+- **Fig 6** Spatial delta maps (SSP5-8.5)
+- **SFig** Observed vs predicted
 - **Data** DT table with search, column filters, and CSV download
+
+Manuscript images are in `www/Fig1` … `www/SFig`. Each figure tab opens the paper image first; **Interactive** recreates selected plots from CSV.
 
 Harvest date is Bloom + growing day length (`harvest_bloomGDL`), matching the paper Fig 1–2. IPCC AR6 SSP colours are used throughout.
 
@@ -50,7 +54,7 @@ The app includes a keep-alive ping so shinyapps.io is less likely to time out du
 | `data/national/` | National mean ± SD by year and SSP (8 traits) |
 | `data/site/` | Orchard-level annual predictions (8 sites × 4 SSPs × 2021–2100) |
 | `data/observations/` | Orchard observations used for the CIRG response surface |
-| `data/fig4_area/` | Land-area statistics already computed from the CIRG rasters |
+| `www/Fig1` … `www/SFig` | Manuscript figures (JPG/PNG) shown in the app |
 
 **Not included** (too large for GitHub / shinyapps.io):
 
