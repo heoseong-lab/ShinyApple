@@ -80,7 +80,9 @@ add_period <- function(df, year_col = "Year") {
 }
 
 unit_suffix <- function(unit) {
-  if (is.na(unit) || !nzchar(unit)) "" else sprintf(" (%s)", unit)
+  # 벡터 입력 허용: app.R 은 traits$unit (길이 8) 을 그대로 넘긴다.
+  # R 4.3 부터 `||` 가 길이 1 만 받으므로 ifelse 로 벡터화한다.
+  ifelse(is.na(unit) | !nzchar(unit), "", sprintf(" (%s)", unit))
 }
 
 trait_label <- function(key) {
