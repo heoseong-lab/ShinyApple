@@ -1,9 +1,10 @@
 # =====================================================================
-# 00_setup_fig1.R  —  Fig 1 (Phenology-driven quality cascade) 공통 설정
+# 00_setup_v4.R  —  Fig 1 / Fig 2 / Fig 6 재작성(v4) 공통 설정
 # ---------------------------------------------------------------------
-#  - D:/ 드라이브용 (기존 Figures_NatureFood/00_setup.R 는 E:/ 하드코딩)
-#  - phenology(bloom/harvest) 는 8_FullBloom 에서 읽는다
-#  - 테마/색/지점메타/save_fig 는 기존 파이프라인과 동일 스타일 유지
+#  - D:/Climate_change_20260824/Figures/_common/00_setup_fig1.R 을 기반으로 함 (테마/색/지점/헬퍼 동일)
+#  - 달라진 점: OUTDIR 을 새 폴더로, GDL 은 재투영한 predicted_rasters_v4 와
+#    national_predictions_GDL_v4.csv, 수확일은 만개 + GDL(v4) 산출물(harvest_bloomGDL_v4)
+#  - 모든 v4 스크립트는 이 파일의 경로 상수만 참조한다
 # =====================================================================
 
 ## ---- 0. 패키지 --------------------------------------------------------
@@ -14,10 +15,29 @@ if (length(to_install)) install.packages(to_install, repos = "https://cloud.r-pr
 invisible(lapply(pkgs, require, character.only = TRUE))
 
 ## ---- 1. 경로 ----------------------------------------------------------
-BASE   <- "D:/"
-OUTDIR <- file.path(BASE, "Fig1_phenology_cascade")
+BASE   <- "D:/Climate_change_20260824/"
+OUTDIR <- normalizePath(getwd(), winslash = "/")   # 각 스크립트가 setwd(V4_DIR) 후 source 하므로 OUTDIR = V4_DIR
 dir.create(OUTDIR, showWarnings = FALSE, recursive = TRUE)
-trait_dir <- function(folder) file.path(BASE, folder)
+# [2026-08-24 폴더 재구성] 옛 폴더코드 -> 새 형질 폴더명 매핑
+.trait_map <- c("1-1" = "04_CIRG", "2-1" = "05_SSC", "3_Acidity" = "06_Acidity",
+                "4-1" = "07_Firmness", "6-1" = "02_GDL", "7-1" = "09_Harvest_DAFB_planA",
+                "8_FullBloom" = "01_Bloom", "8-1" = "08_LD_ratio", "10_LD_ratio" = "08_LD_ratio")
+trait_dir <- function(folder) {
+  k <- as.character(folder); v <- unname(.trait_map[k])
+  file.path(BASE, ifelse(is.na(v), k, v))
+}
+DEM_PATH <- file.path(BASE, "00_Common", "Korea90m_GRS80.img")
+MAP_DIR  <- "D:/map"   # 행정경계 shapefile (프로젝트 폴더 밖, D: 루트에 그대로 둔다)
+
+# [v4] 물후 입력 (재투영 결과)
+GDL_RASTER_DIR     <- file.path(BASE, "02_GDL", "predicted_rasters_v4")                 # 06_gdl_v4_project_only.R 산출
+GDL_CSV            <- file.path(BASE, "02_GDL", "national_predictions_GDL_v4.csv")        # Fig. 2g 입력. 재투영 검증에서
+                                                                                       # 차이가 있었다면 "_rerun.csv" 로 교체
+BLOOM_RASTER_DIR   <- file.path(BASE, "01_Bloom", "predicted_rasters_bloom")
+BLOOM_CSV          <- file.path(BASE, "01_Bloom", "national_predictions_bloom.csv")
+HARVEST_DIR        <- file.path(BASE, "03_Harvest_v4")            # 01_harvest_bloomGDL_v4.R 산출
+HARVEST_CSV        <- file.path(HARVEST_DIR, "national_predictions_harvest_bloomGDL.csv")
+HARVEST_RASTER_DIR <- file.path(HARVEST_DIR, "predicted_rasters_harvest_bloomGDL")
 
 ## ---- 2. 시나리오 코드/라벨/색 (IPCC AR6 표준, 색맹 안전) --------------
 ssp_codes  <- c("SSP126","SSP245","SSP370","SSP585")
@@ -66,8 +86,6 @@ theme_nf <- function(base_size = 7) {
 }
 
 ## ---- 6. 평균컬럼 자동선택 + 세기말 % 변화 헬퍼 -----------------------
-# 연도×시나리오 national_predictions CSV -> 시나리오별 (기준기간 대비 세기말 %변화)
-# 06_graphical_overview.R 의 read_pct 패턴 재사용.
 mean_col <- function(d) grep("^mean_", names(d), value = TRUE)[1]
 
 read_pct <- function(path, name) {
@@ -83,7 +101,6 @@ read_pct <- function(path, name) {
     mutate(pct = (e / b - 1) * 100, abs_change = e - b, name = name)
 }
 
-# 연도×시나리오 평균 시계열(원자료 단위) 반환 — 패널 b 타임라인용
 read_series <- function(path, value_name) {
   d <- readr::read_csv(path, show_col_types = FALSE)
   mc <- mean_col(d)
@@ -91,7 +108,6 @@ read_series <- function(path, value_name) {
                   !!value_name := .data[[mc]])
 }
 
-# 기준기간/세기말 평균 (시나리오별)
 period_means <- function(path, value_name) {
   s <- read_series(path, value_name)
   bind_rows(
@@ -115,4 +131,17 @@ save_fig <- function(plot, name, width_mm, height_mm) {
   message("saved: ", png_f, " , ", tif_f)
 }
 
-message("00_setup_fig1.R loaded. BASE=", BASE)
+## ---- 8. 입력 존재 확인 헬퍼 -------------------------------------------
+check_inputs_v4 <- function(need_harvest = TRUE) {
+  n_gdl <- length(list.files(GDL_RASTER_DIR, pattern = "^GDL_SSP\\d{3}_\\d{4}(_alt.*)?\\.tif$"))
+  msg <- sprintf("GDL v4 래스터 %d/320", n_gdl)
+  if (need_harvest) {
+    n_hv <- length(list.files(HARVEST_RASTER_DIR, pattern = "^HarvestDOYg_SSP\\d{3}_\\d{4}\\.tif$"))
+    msg <- paste0(msg, sprintf(", 수확(v4) 래스터 %d/320, 수확 CSV %s", n_hv,
+                               if (file.exists(HARVEST_CSV)) "있음" else "없음"))
+  }
+  message("[입력 확인] ", msg)
+  invisible(n_gdl)
+}
+
+message("00_setup_v4.R loaded. OUTDIR=", OUTDIR)

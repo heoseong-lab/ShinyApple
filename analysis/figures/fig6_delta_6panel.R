@@ -2,10 +2,10 @@
 # Fig5: six-panel spatial delta maps under SSP5-8.5
 # Order: SSC, titratable acidity, L/D ratio, full bloom,
 #        growing day length, harvest date
-# Map annotation and legend sizing follow D:/Fig4_SpatialColor_20260630.
+# Map annotation and legend sizing follow D:/Climate_change_20260824/Figures/Fig4_Spatial_CIRG.
 # =====================================================================
 
-source("D:/Fig1_phenology_cascade/00_setup_fig1.R")
+source("D:/Climate_change_20260824/Figures/_common/00_setup_fig1.R")
 suppressMessages({
   library(ggplot2)
   library(dplyr)
@@ -17,7 +17,7 @@ suppressMessages({
   library(ragg)
 })
 
-OUT <- "D:/Fig5"
+OUT <- "D:/Climate_change_20260824/Figures/Fig6_Delta_6panel"
 dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 
 CRS_M <- "EPSG:5179"
@@ -133,12 +133,12 @@ build_panel <- function(rel_dir, prefix, label, unit) {
 }
 
 spec <- list(
-  list("2-1/predicted_rasters_sugar", "Sugar", "Soluble solids\ncontent", "\u00B0Brix"),
-  list("3_Acidity/predicted_rasters", "Acidity", "Titratable\nacidity", "% malic"),
-  list("10_LD_ratio/predicted_rasters", "LDratio", "L/D\nratio", ""),
-  list("8_FullBloom/predicted_rasters_bloom", "BloomDOY", "Full\nbloom", "DOY"),
-  list("6-1/predicted_rasters", "GDL", "Growing day\nlength", "days"),
-  list("8_FullBloom/harvest_bloomGDL/predicted_rasters_harvest_bloomGDL", "HarvestDOYg", "Harvest\ndate", "DOY")
+  list("05_SSC/predicted_rasters_sugar", "Sugar", "Soluble solids\ncontent", "\u00B0Brix"),
+  list("06_Acidity/predicted_rasters", "Acidity", "Titratable\nacidity", "% malic"),
+  list("08_LD_ratio/predicted_rasters", "LDratio", "L/D\nratio", ""),
+  list("01_Bloom/predicted_rasters_bloom", "BloomDOY", "Full\nbloom", "DOY"),
+  list("02_GDL/predicted_rasters", "GDL", "Growing day\nlength", "days"),
+  list("03_Harvest/predicted_rasters_harvest_bloomGDL", "HarvestDOYg", "Harvest\ndate", "DOY")
 )
 
 panels <- lapply(spec, function(x) build_panel(x[[1]], x[[2]], x[[3]], x[[4]]))

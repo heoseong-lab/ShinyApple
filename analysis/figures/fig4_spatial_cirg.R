@@ -11,13 +11,13 @@
 #   [이전 사양 유지]
 #   - 범례 축소 + 우측상단 배치, 색 range 최대값 2.5, 축척바/축선 제거
 # =====================================================================
-source("D:/Fig1_phenology_cascade/00_setup_fig1.R")   # regions, terra, sf, theme_nf
+source("D:/Climate_change_20260824/Figures/_common/00_setup_fig1.R")   # regions, terra, sf, theme_nf
 suppressMessages({library(ggrepel); library(tidyr)})
-OUT <- "D:/Fig4_SpatialColor_20260630/output"; dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
+OUT <- "D:/Climate_change_20260824/Figures/Fig4_Spatial_CIRG/output"; dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 
 SCN <- "SSP585"; CRS_M <- "EPSG:5179"
 MAP_XLIM <- c(125.8, 129.8); MAP_YLIM <- c(34.2, 38.7)   # 제주 제외
-RDIR <- "D:/1-1/predicted_rasters"; PREFIX <- "CIRG"
+RDIR <- "D:/Climate_change_20260824/04_CIRG/predicted_rasters"; PREFIX <- "CIRG"
 period_years <- list("2021-2040"=2021:2040, "2041-2060"=2041:2060,
                      "2061-2080"=2061:2080, "2081-2100"=2081:2100)
 

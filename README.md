@@ -17,7 +17,18 @@ The layout follows the same simple Shiny + DT style as [ShinyCore](https://githu
 - **SFig** Observed vs predicted
 - **Data** DT table with search, column filters, and CSV download
 
-Manuscript images are in `www/Fig1` … `www/SFig`. Each figure tab opens the paper image first; **Interactive** recreates selected plots from CSV.
+Manuscript images are in `www/Fig1` … `www/SFig`. Each figure tab opens the paper image first; **Interactive** recreates selected plots from CSV. Full-resolution versions of the same figures are in `figures/png/`.
+
+## Repository layout
+
+- `app.R`, `R/` — the Shiny app
+- `data/` — national and site-level projections per trait, observations, area statistics, and summary tables
+- `figures/png/` — manuscript figures at full resolution
+- `analysis/` — the R code behind the paper (trait models, figure scripts, validation); see `analysis/README.md`
+
+Last updated 2026-09-04. The acidity projections were regenerated after a
+growing-degree-day accumulation error was found and fixed; see the note in
+`analysis/README.md`.
 
 Harvest date is Bloom + growing day length (`harvest_bloomGDL`), matching the paper Fig 1–2. IPCC AR6 SSP colours are used throughout.
 
