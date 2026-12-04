@@ -24,11 +24,18 @@ Manuscript images are in `www/Fig1` … `www/SFig`. Each figure tab opens the pa
 - `app.R`, `R/` — the Shiny app
 - `data/` — national and site-level projections per trait, observations, area statistics, and summary tables
 - `figures/png/` — manuscript figures at full resolution
-- `analysis/` — the R code behind the paper (trait models, figure scripts, validation); see `analysis/README.md`
+- `analysis/` — the R code behind the paper (trait models, figure scripts, validation, and the scripts of the first revision in `analysis/revision_R1/`); see `analysis/README.md`
 
 Last updated 2026-09-04. The acidity projections were regenerated after a
 growing-degree-day accumulation error was found and fixed; see the note in
 `analysis/README.md`.
+
+Figures 1, 2, 3 and 5 in `www/` and `figures/png/` were replaced on December 4,
+2026 by those of the revised manuscript, and the scripts of the revision were
+added under `analysis/revision_R1/`. The tables under `data/` are still those of
+the submitted version: they differ from the revised manuscript in the SSP1-2.6
+values of 2039 and 2040 and in the statistics derived from them, so the
+Interactive tabs do not reproduce these four figures exactly.
 
 Harvest date is Bloom + growing day length (`harvest_bloomGDL`), matching the paper Fig 1–2. IPCC AR6 SSP colours are used throughout.
 
