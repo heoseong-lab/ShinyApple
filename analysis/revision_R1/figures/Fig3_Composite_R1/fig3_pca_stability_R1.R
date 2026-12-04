@@ -1,5 +1,5 @@
 # =====================================================================
-# fig3_pca_stability_R1.R  -  stability of the PCA of Figure 3C (Response 26, Table S9)
+# fig3_pca_stability_R1.R  -  stability of the PCA of Figure 3C (Response 26, Table S14)
 #   Run after 06_fig3_tables_rebuild_R1.R (uses its objects if present, otherwise sources it).
 #   Observed baseline: site means of 2018-2025 with L/D recomputed (longitudinal / transverse)
 #   and the invalid color record of Chungju 2024 excluded. Late period: projected site means

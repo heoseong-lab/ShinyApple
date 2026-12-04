@@ -15,7 +15,7 @@ those of the submitted version; the scripts in `analysis/` do not read them.
 | Input | Source | Used as |
 |---|---|---|
 | Fruit quality and phenology of 'Fuji' at eight sites, 2018-2025 | National Institute of Horticultural and Herbal Science, https://fruit.nihhs.go.kr | `00_Common/apple_fruit_quality.csv` |
-| Daily weather records, 2017-2025 | Korea Meteorological Administration (KMA), through the Public Data Portal, https://www.data.go.kr. The stations are listed in Table S5 of the manuscript | `00_Common/weather_data_all_v4.csv` |
+| Daily weather records, 2017-2025 | Korea Meteorological Administration (KMA), through the Public Data Portal, https://www.data.go.kr. The stations are listed in Table S1 of the manuscript | `00_Common/weather_data_all_v4.csv` |
 | SSP scenario data for South Korea at 1 km (five-model ensemble mean, 5ENSMN), SSP1-2.6, SSP2-4.5, SSP3-7.0 and SSP5-8.5, 2021-2100 | KMA Climate Information Portal, https://www.climate.go.kr | folders `SSP1-26`, `SSP2-45`, `SSP3-70`, `SSP5-85` |
 | Digital elevation model of South Korea, 90 m | not redistributed | `00_Common/Korea90m_GRS80.img` |
 | Province boundaries | not redistributed | `map/ctprvn.shp` |
@@ -101,20 +101,20 @@ Step 1 and runs without the scenario data.
 
 `run_all.bat` (or `Rscript R/run_all.R`) runs three steps: the file manifest;
 the covariate cache with calendar-fixed windows and the projections with
-phenology-following windows (Table S12); and the posterior simulation of
+phenology-following windows (Table S6); and the posterior simulation of
 parameter uncertainty for the 20-year means, the land area by color-index level
-with intervals, and the calibrated-range mask (Tables S10 and S13, Figures S3
+with intervals, and the calibrated-range mask (Tables S11 and S12, Figures S3
 and S4). The run of December 1, 2026 (SSP1-2.6 and SSP5-8.5; 2021-2040 and
 2081-2100) took about six hours, four to five minutes per scenario-year. `run_b3.bat` repeats steps 2 and 3 after the gap-filling of
 Step 2.
 
 The earlier analyses on sample years are in `validation/`:
 `00_covariate_engine_review.R` (covariate cache), `01_extrapolation_coverage.R`
-(share of land cells outside the calibrated range of each covariate; Table S7),
+(share of land cells outside the calibrated range of each covariate; Table S13),
 `02_projection_uncertainty.R` and `03_cross_validation.R`.
 
 ### Step 6. Weather stations and farmland
 
 `revision_R1/weather_stations/` identifies the weather stations behind the
-calibration covariates (Table S5), and `revision_R1/farmmap/` computes the
-farmland and orchard weights of Table S16. See `revision_R1/README.md`.
+calibration covariates (Table S1), and `revision_R1/farmmap/` computes the
+farmland and orchard weights of Table S7. See `revision_R1/README.md`.
