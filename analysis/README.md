@@ -1,7 +1,10 @@
 # Analysis code
 
-R scripts behind the manuscript "Climate warming contracts red-color refugia for
-'Fuji' apples in South Korea". Paths inside the scripts are absolute and point to
+R scripts behind the manuscript "Climate warming is projected to contract
+high-color terrain for 'Fuji' apples in South Korea" (submitted as "Climate
+warming contracts red-color refugia for 'Fuji' apples in South Korea"). The
+order of the steps, the inputs and the software versions are given in
+`REPRODUCE.md`. Paths inside the scripts are absolute and point to
 the author's project tree; adjust the `BASE` / `setwd()` line at the top of each
 script before running.
 
@@ -57,4 +60,5 @@ analyses that read the daily scenario files directly (phenology-following
 windows, parameter uncertainty of the 20-year means, calibrated-range mask,
 gap-filling of two scenario-years), the identification of the weather stations
 behind the calibration covariates, the farmland mask, and the scripts of the
-redrawn Figures 1, 2, 3 and 5. See `revision_R1/README.md`.
+redrawn Figures 1, 2, 3 and 5, the nested cross-validation, and the manifest of
+the scenario files. See `revision_R1/README.md`.

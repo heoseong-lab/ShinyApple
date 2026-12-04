@@ -25,6 +25,7 @@ Manuscript images are in `www/Fig1` … `www/SFig`. Each figure tab opens the pa
 - `data/` — national and site-level projections per trait, observations, area statistics, and summary tables
 - `figures/png/` — manuscript figures at full resolution
 - `analysis/` — the R code behind the paper (trait models, figure scripts, validation, and the scripts of the first revision in `analysis/revision_R1/`); see `analysis/README.md`
+- `analysis/REPRODUCE.md` — reproduction guide: inputs and where to obtain them, software versions, and the order of the scripts that regenerate the maps, area statistics and validation tables
 
 Last updated 2026-09-04. The acidity projections were regenerated after a
 growing-degree-day accumulation error was found and fixed; see the note in

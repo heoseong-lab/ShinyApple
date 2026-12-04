@@ -1,0 +1,3 @@
+"scenario","variable","year","problem","bytes","expected_bytes"
+"SSP126","TAMAX",2040,"file missing",NA,NA
+"SSP126","TAMAX",2039,"unexpected file size",584478125,658980076
