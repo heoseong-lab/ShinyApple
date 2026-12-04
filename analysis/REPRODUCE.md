@@ -1,8 +1,8 @@
 # Reproduction guide
 
 This guide describes how the maps, area statistics and validation tables of the
-manuscript are regenerated from the scripts in `analysis/`. It applies to
-release v1.1.0, which corresponds to the first revision (R1) of the manuscript.
+manuscript are regenerated from the scripts in `analysis/`. It describes the
+code as used for the first revision (R1) of the manuscript.
 
 The repository holds code only for this purpose. The input data, the fitted
 model objects, the prediction rasters and the cross-validation outputs are not
