@@ -49,3 +49,12 @@ Supporting analyses of model transferability: covariate coverage relative to the
 calibration range, propagation of parameter uncertainty by posterior simulation,
 leave-one-site-out and leave-one-year-out cross-validation, and the diagnostic
 that identified the GDD issue described above.
+
+## revision_R1/
+
+Scripts added for the first revision of the manuscript (December 2026): the
+analyses that read the daily scenario files directly (phenology-following
+windows, parameter uncertainty of the 20-year means, calibrated-range mask,
+gap-filling of two scenario-years), the identification of the weather stations
+behind the calibration covariates, the farmland mask, and the scripts of the
+redrawn Figures 1, 2, 3 and 5. See `revision_R1/README.md`.

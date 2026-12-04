@@ -1,0 +1,11 @@
+CHECK on 2038 (growing season, days 112-302; land cells 97377): TAMAX below TA in source: 0 cell-days
+  mean daily maximum (deg C): true 26.185 | reconstructed 26.363 (cell RMSE 0.280) | plain copy of 2037 27.569 (cell RMSE 1.447)
+  days at or above 33 deg C: true 7.63 | reconstructed 10.92 (cell RMSE 5.16) | plain copy of 2037 22.90 (cell RMSE 20.05)
+2039: kept days 1-323, rebuilt days 324-365; size 658980076 (complete file of 2038: 658980076)
+2040: 324 days with the 2039 excess, 42 days with the 2041 excess; size 660785484 (complete leap-year file of 2036: 660785484)
+2039 read back: 365 days, time 6574..6938 (days since 2021-01-01), growing-season mean TAMAX 26.767, mean TA 21.012
+2040 read back: 366 days, time 6939..7304 (days since 2021-01-01), growing-season mean TAMAX 27.192, mean TA 21.429
+2037 original: growing-season mean TAMAX 27.569
+2038 original: growing-season mean TAMAX 26.185
+2041 original: growing-season mean TAMAX 27.101
+DONE
