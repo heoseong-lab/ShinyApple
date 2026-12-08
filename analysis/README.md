@@ -62,3 +62,9 @@ gap-filling of two scenario-years), the identification of the weather stations
 behind the calibration covariates, the farmland mask, and the scripts of the
 redrawn Figures 1, 2, 3 and 5, the nested cross-validation, and the manifest of
 the scenario files. See `revision_R1/README.md`.
+
+## revision_R2/
+
+Script added for the second revision (`lmm_prespecified_projection.R`):
+projection and 200-draw parameter uncertainty propagation for the prespecified
+three-covariate linear mixed model of fruit color (`Table S8 (continued)`).
