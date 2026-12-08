@@ -1,0 +1,22 @@
+{
+  "title": "ShinyApple: Analysis Code and Interactive Companion for 'Climate Warming Is Projected to Contract High-Color Terrain for Fuji Apples in South Korea'",
+  "upload_type": "software",
+  "description": "R and Python scripts for generalized additive mixed model (GAMM) fitting, nested cross-validation, spatial climate projection under four CMIP6 SSP scenarios (2021-2100), posterior parameter-uncertainty simulation, extrapolation diagnostics, and interactive Shiny visualization for 'Fuji' apple phenology and fruit quality in South Korea.",
+  "creators": [
+    {
+      "name": "Heo, Seong",
+      "affiliation": "Department of Horticulture, Kongju National University, Yesan, Republic of Korea"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Malus domestica",
+    "fruit quality",
+    "phenology",
+    "fruit color index",
+    "generalized additive mixed model",
+    "shared socioeconomic pathways",
+    "extrapolation",
+    "South Korea"
+  ]
+}

@@ -1,8 +1,9 @@
 # Reproduction guide
 
 This guide describes how the maps, area statistics and validation tables of the
-manuscript are regenerated from the scripts in `analysis/`. It describes the
-code as used for the first revision (R1) of the manuscript.
+manuscript are regenerated from the scripts in `analysis/`. It covers the
+analyses of the submitted manuscript and of the first (R1) and second (R2)
+revisions.
 
 The scripts start from the input data, which are obtained from the sources in
 Section 1. The fitted model objects, the prediction rasters and the
@@ -17,8 +18,8 @@ those of the submitted version; the scripts in `analysis/` do not read them.
 | Fruit quality and phenology of 'Fuji' at eight sites, 2018-2025 | National Institute of Horticultural and Herbal Science, https://fruit.nihhs.go.kr | `00_Common/apple_fruit_quality.csv` |
 | Daily weather records, 2017-2025 | Korea Meteorological Administration (KMA), through the Public Data Portal, https://www.data.go.kr. The stations are listed in Table S1 of the manuscript | `00_Common/weather_data_all_v4.csv` |
 | SSP scenario data for South Korea at 1 km (five-model ensemble mean, 5ENSMN), SSP1-2.6, SSP2-4.5, SSP3-7.0 and SSP5-8.5, 2021-2100 | KMA Climate Information Portal, https://www.climate.go.kr | folders `SSP1-26`, `SSP2-45`, `SSP3-70`, `SSP5-85` |
-| Digital elevation model of South Korea, 90 m | not redistributed | `00_Common/Korea90m_GRS80.img` |
-| Province boundaries | not redistributed | `map/ctprvn.shp` |
+| Digital elevation model of South Korea, 90 m | V-World, https://www.vworld.kr (not redistributed) | `00_Common/Korea90m_GRS80.img` |
+| Administrative boundaries | Korea Standard Code Management System, https://www.code.go.kr (not redistributed) | `map/ctprvn.shp` |
 | Farm Map (national farmland parcel map), archives `FARM_MAP_A.zip` and `FARM_MAP_B.zip` | V-World, https://www.vworld.kr/dtmk/dtmk_ntads_s002.do?dsId=30593 | `landcover/farmmap/` |
 
 The scenario data are 1,287 NetCDF files (about 850 GB): for each scenario, 80
@@ -118,3 +119,12 @@ The earlier analyses on sample years are in `validation/`:
 `revision_R1/weather_stations/` identifies the weather stations behind the
 calibration covariates (Table S1), and `revision_R1/farmmap/` computes the
 farmland and orchard weights of Table S7. See `revision_R1/README.md`.
+
+### Step 7. Prespecified linear mixed model projection (`revision_R2/`)
+
+`revision_R2/lmm_prespecified_projection.R` fits the prespecified
+three-covariate linear mixed model for fruit color (`CIRG ~ max_temp +
+col_avg_temp + elevation + (1 | Region)`), verifies its nested cross-validation
+statistics, projects it on the 20-year covariate caches of Step 5 under
+SSP1-2.6 and SSP5-8.5, and propagates parameter uncertainty from 200
+multivariate-normal fixed-effect draws (`Table S8 (continued)`).
